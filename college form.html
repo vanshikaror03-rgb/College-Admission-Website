@@ -1,79 +1,534 @@
-<html>
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>College Admission Form</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bright Future College - Admissions</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #333;
+        }
+
+       
+        header {
+            background: #102c54;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            color: #ffca28;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #ffca28;
+        }
+
+        .hero {
+            min-height: 500px;
+            background: linear-gradient(
+                rgba(10, 35, 70, 0.8),
+                rgba(10, 35, 70, 0.8)
+            ), url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 60px 8%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffca28;
+            color: #102c54;
+            padding: 13px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background: white;
+        }
+
+        /* Common Section */
+        section {
+            padding: 65px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            color: #102c54;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: #666;
+        }
+
+        /* About */
+        .about {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about img {
+            width: 48%;
+            border-radius: 10px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            color: #102c54;
+            margin-bottom: 18px;
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        
+        .courses {
+            background: #eaf0f8;
+        }
+
+        .course-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .course-card {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .course-card h3 {
+            color: #102c54;
+            margin-bottom: 15px;
+        }
+
+        .course-card p {
+            line-height: 1.6;
+            color: #666;
+        }
+
+        
+        .admission {
+            background: #102c54;
+            color: white;
+            text-align: center;
+        }
+
+        .admission h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .admission p {
+            margin-bottom: 25px;
+        }
+
+       
+        .form-section {
+            background: white;
+        }
+
+        .admission-form {
+            max-width: 650px;
+            margin: auto;
+            padding: 30px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #102c54;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #ffca28;
+            color: #102c54;
+        }
+
+
+        .contact {
+            text-align: center;
+            background: #eaf0f8;
+        }
+
+        .contact p {
+            margin: 12px;
+        }
+
+        
+        footer {
+            background: #0b1d36;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+       
+        @media(max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                text-align: center;
+                line-height: 2.5;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .about {
+                flex-direction: column;
+            }
+
+            .about img {
+                width: 100%;
+            }
+
+            .course-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>College Admission Form</h1>
+    
+    <header>
+        <h2>Bright Future College</h2>
 
-    <form>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#courses">Courses</a>
+            <a href="#admission">Admission</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    
+    <div class="hero" id="home">
+        <div class="hero-content">
+            <h1>Build Your Future With Us!</h1>
+
+            <p>
+                Welcome to Bright Future College.
+                Get quality education, expert guidance
+                and excellent career opportunities.
+                Admissions are now open!
+            </p>
+
+            <a href="#form" class="btn">Apply Now</a>
+        </div>
+    </div>
+
+    
+    <section id="about">
+        <div class="about">
+
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80"
+                 alt="College students">
+
+            <div class="about-text">
+                <h2>About Our College</h2>
+
+                <p>
+                    Bright Future College is committed to
+                    providing high-quality education and
+                    developing talented students.
+                </p>
+
+                <p>
+                    Our experienced faculty, modern
+                    classrooms, advanced laboratories and
+                    supportive learning environment help
+                    students achieve their dreams.
+                </p>
+
+                <p>
+                    Join us and take the first step towards
+                    a successful career.
+                </p>
+
+                <a href="#courses" class="btn">Explore Courses</a>
+            </div>
+
+        </div>
+    </section>
+
+   
+    <section class="courses" id="courses">
+
+        <div class="section-title">
+            <h2>Our Popular Courses</h2>
+            <p>Choose the right course for your bright future.</p>
+        </div>
+
+        <div class="course-container">
+
+            <div class="course-card">
+                <h3>BCA</h3>
+                <p>
+                    Bachelor of Computer Applications.
+                    Learn programming, web development
+                    and computer technology.
+                </p>
+            </div>
+
+            <div class="course-card">
+                <h3>BBA</h3>
+                <p>
+                    Bachelor of Business Administration.
+                    Develop management and business skills.
+                </p>
+            </div>
+
+            <div class="course-card">
+                <h3>BA</h3>
+                <p>
+                    Bachelor of Arts.
+                    Explore humanities, languages
+                    and social sciences.
+                </p>
+            </div>
+
+            <div class="course-card">
+                <h3>B.Com</h3>
+                <p>
+                    Bachelor of Commerce.
+                    Learn accounting, finance
+                    and business management.
+                </p>
+            </div>
+
+            <div class="course-card">
+                <h3>B.Sc</h3>
+                <p>
+                    Bachelor of Science.
+                    Develop scientific knowledge
+                    and research skills.
+                </p>
+            </div>
+
+            <div class="course-card">
+                <h3>MCA</h3>
+                <p>
+                    Master of Computer Applications.
+                    Advance your knowledge in
+                    software and IT.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    
+    <section class="admission" id="admission">
+
+        <h2>Admissions Open 2026-27</h2>
+
         <p>
-            <label for="full name">Full Name:</label>
-            <input type="text" id="full name" name="full name">
+            Start your educational journey today.
+            Limited seats available!
         </p>
 
-        <p>
-            <label for="email">Email Address:</label>
-            <input type="email" id="email" name="email">
-        </p>
+        <a href="#form" class="btn">Register Now</a>
 
-        <p>
-            <label for="password">Create Password:</label>
-            <input type="password" id="password" name="password">
-        </p>
+    </section>
 
-        <p>
-            <label for="mobile">Mobile Number:</label>
-            <input type="tel" id="mobile" name="mobile">
-        </p>
+   
+    <section class="form-section" id="form">
 
-        <p>
-            <label for="dob">Date of Birth:</label>
-            <input type="date" id="dob" name="dob">
-        </p>
+        <div class="section-title">
+            <h2>Admission Enquiry Form</h2>
+            <p>Fill in your details to enquire about admission.</p>
+        </div>
 
-        <p>
-            Gender: 
-            <input type="radio" id="male" name="gender" value="male">
-            <label for="male">Male</label>
-            
-            <input type="radio" id="female" name="gender" value="female">
-            <label for="female">Female</label>
-            
-            <input type="radio" id="other" name="gender" value="other">
-            <label for="other">Other</label>
-        </p>
+        <form class="admission-form" action="#" method="post">
 
-        <p>
-            <label for="course">Select Course:</label>
-            <select id="course" name="course">
-                <option value="">-- Select Course --</option>
-                <option value="BSc">B.Sc Computer Science</option>
-                <option value="bca">BCA</option>
-                <option value="btech">B.Tech</option>
-            </select>
-        </p>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text"
+                       placeholder="Enter your full name"
+                       required>
+            </div>
 
-        <p>
-            <label for="city">Select City:</label>
-            <select id="city" name="city">
-                <option value="">-- Select City --</option>
-                <option value="Mumbai">Mumbai</option>
-                <option value="Delhi">Delhi</option>
-                <option value="Bangalore">Bangalore</option>
-            </select>
-        </p>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email"
+                       placeholder="Enter your email"
+                       required>
+            </div>
 
-        <p>
-            <label for="address">Address:</label><br>
-            <textarea id="address" name="address" rows="5" cols="40"></textarea>
-        </p>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel"
+                       placeholder="Enter your phone number"
+                       required>
+            </div>
 
+            <div class="form-group">
+                <label>Select Course</label>
+
+                <select required>
+                    <option value="">Choose a Course</option>
+                    <option>BCA</option>
+                    <option>BBA</option>
+                    <option>BA</option>
+                    <option>B.Com</option>
+                    <option>B.Sc</option>
+                    <option>MCA</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Previous Qualification</label>
+                <input type="text"
+                       placeholder="e.g. 12th / Graduation"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Message</label>
+                <textarea placeholder="Write your message"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit Enquiry
+            </button>
+
+        </form>
+
+    </section>
+
+   
+    <section class="contact" id="contact">
+
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>We are happy to help you!</p>
+        </div>
+
+        <p><strong>Address:</strong> College Road, Punjab, India</p>
+        <p><strong>Email:</strong> info@brightfuturecollege.com</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+
+    </section>
+
+   
+    <footer>
         <p>
-            <input type="submit" value="Submit">
-            <input type="reset" value="Reset">
+            © 2026 Bright Future College.
+            All Rights Reserved.
         </p>
-    </form>
+    </footer>
 
 </body>
 </html>
